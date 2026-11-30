@@ -9,6 +9,18 @@ resource "azurerm_resource_group" "capstone" {
   }
 }
 
+resource "azurerm_resource_group" "capstone_rg_dev_test" {
+  for_each = var.resource_group_names
+  name     = each.value.display_name
+  location = azurerm_resource_group.capstone.location
+
+  tags = {
+    project     = "AZ-001"
+    Environment = title(each.key)
+    ManagedBy   = "Terraform"
+  }
+}
+
 resource "azurerm_storage_account" "sa_capstone" {
   name                = "az001sacapstone"
   resource_group_name = azurerm_resource_group.capstone.name
