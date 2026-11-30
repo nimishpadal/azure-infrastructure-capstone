@@ -24,3 +24,10 @@ override.tf
 override.tf.json
 *_override.tf
 *_override.tf.json
+
+# Terraform CLI crash and debug logs
+*.log
+
+# Terraform state-related files
+*.tfstate
+*.tfstate.*
